@@ -1,13 +1,11 @@
 use std::{
-    cmp::{self, max, max_by, min},
-    io,
+    cmp::{max, min}, io,
 };
 
-pub type day3_input = Vec<Vec<bool>>;
-pub fn input() -> day3_input {
+fn input() -> Vec<Vec<bool>> {
     let mut buf: String = String::new();
     let mut line;
-    let mut out: day3_input = Vec::new();
+    let mut out: Vec<Vec<bool>> = Vec::new();
 
     loop {
         buf.clear();
@@ -29,7 +27,8 @@ pub fn input() -> day3_input {
     }
     out
 }
-pub fn p1(input: day3_input) {
+pub fn p1() {
+    let input: Vec<Vec<bool>> = input();
     let mut result: i32 = 0;
     for (y, line) in input.iter().enumerate() {
         let mut trees: Vec<usize> = Vec::new();
@@ -59,7 +58,8 @@ pub fn p1(input: day3_input) {
     println!("{}", result);
 }
 
-pub fn p2(input: day3_input) {
+pub fn p2() {
+    let input: Vec<Vec<bool>> = input();
     let mut result: i32 = 0;
     let mut all_trees: Vec<(usize, usize)> = Vec::new();
     for (y, line) in input.iter().enumerate() {
@@ -69,11 +69,14 @@ pub fn p2(input: day3_input) {
             }
         }
     }
-
+    
     for (i, (t1x, t1y)) in all_trees[..all_trees.len() - 1].iter().enumerate() {
         for (t2x, t2y) in &all_trees[i + 1..] {
             let t1x = *t1x as i64;
             let t2x = *t2x as i64;
+            
+            if t2x <= t1x {continue;}
+
             let t1y = *t1y as i64;
             let t2y = *t2y as i64;
             let diff = (t2x - t1x, t2y - t1y);
@@ -81,16 +84,16 @@ pub fn p2(input: day3_input) {
                 continue;
             }
             if max(t1y + diff.0, t2y + diff.0) as usize >= input.len()
-                || min(t1y + diff.0, t2y + diff.0) < 0
+            || min(t1y + diff.0, t2y + diff.0) < 0
             {
                 continue;
             }
             if input[(t1y + diff.0) as usize][(t1x - diff.1) as usize]
-                && input[(t2y + diff.0) as usize][(t2x - diff.1) as usize]
+            && input[(t2y + diff.0) as usize][(t2x - diff.1) as usize]
             {
                 result += 1;
             }
         }
     }
-    println!("{}", result / 2)
+    println!("{}", result);
 }

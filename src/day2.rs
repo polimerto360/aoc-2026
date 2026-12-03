@@ -1,12 +1,15 @@
 use std::{collections::HashMap, io};
 
-pub fn p1() {
-    let letters: HashMap<char, i32> =
-        HashMap::from([('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
-    let stdin = io::stdin();
+fn input() -> String {
     let mut input: String = String::new();
-    stdin.read_line(&mut input).expect("err");
+    io::stdin().read_line(&mut input).expect("err");
+    input.trim().to_owned()
+}
 
+pub fn p1() {
+    let input = input();
+
+    let letters: HashMap<char, i32> = HashMap::from([('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
     let mut cur: i32 = 0;
     let mut x6: i32 = 0;
     for c in input.chars() {
@@ -24,9 +27,5 @@ pub fn p1() {
 }
 
 pub fn p2() {
-    let stdin = io::stdin();
-    let mut input: String = String::new();
-    stdin.read_line(&mut input).expect("err");
-
-    println!("{}", (input.trim().chars().count() - 5) * 6 + 25);
+    println!("{}", (input().trim().chars().count() - 5) * 6 + 25);
 }
