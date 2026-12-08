@@ -6,6 +6,8 @@ mod day3;
 mod day4;
 mod day5;
 mod day6;
+mod day7;
+mod day8;
 
 static CALLBACKS: &[fn()] = &[
     day1::p1,
@@ -20,6 +22,10 @@ static CALLBACKS: &[fn()] = &[
     day5::p2,
     day6::p1,
     day6::p2,
+    day7::p1,
+    day7::p2,
+    day8::p1,
+    day8::p2,
 ];
 
 pub fn rl() -> Option<String> {
